@@ -1,0 +1,9 @@
+﻿GET http://localhost:18080/ -> HTTP 200 OK
+Server: Microsoft-IIS/10.0
+X-WIMA-Deployment: GA10-220501097-AA3-EV01
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Content-Type: text/html
+Content-Length: 13364 bytes
+GET /css/styles.css -> HTTP 200
+GET /img/hero-illustration.svg -> HTTP 200 (image/svg+xml)

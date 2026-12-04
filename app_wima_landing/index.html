@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Plantilla HTML5 Switch desplegada localmente sobre servidor WIMA (Windows, IIS, Microsoft SQL Server y ASP.NET) - Evidencia SENA GA10-220501097-AA3-EV01.">
+  <title>Switch WIMA — Plantilla HTML5 Desplegada Localmente | SENA ADSO</title>
+  <script>
+    (function () {
+      var p = new URLSearchParams(window.location.search).get("theme");
+      var t = (p === "light" || p === "dark") ? p : "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="inicio">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Inicio Switch WIMA">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="8" fill="url(#brandGrad)"/>
+            <path d="M8 14.5C8 11.4624 10.4624 9 13.5 9H18.5C19.3284 9 20 9.67157 20 10.5C20 11.3284 19.3284 12 18.5 12H13.5C12.1193 12 11 13.1193 11 14.5C11 15.8807 12.1193 17 13.5 17H16.5C18.433 17 20 18.567 20 20.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#38BDF8"/>
+                <stop offset="1" stop-color="#6366F1"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">Switch<strong>WIMA</strong></span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+        <a href="#caracteristicas">Características</a>
+        <a href="#arquitectura">Arquitectura WIMA</a>
+        <a href="#planes">Planes</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar entre modo oscuro y modo claro" title="Alternar tema">
+          <span class="theme-track">
+            <span class="theme-thumb"></span>
+          </span>
+          <span class="theme-label" id="themeLabel">Modo Oscuro</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="badge">GA10-220501097-AA3-EV01 · Despliegue Local Verificado</span>
+          <h1>Plantilla web moderna desplegada en servidor local <span class="gradient-text">WIMA</span></h1>
+          <p class="hero-subtitle">
+            Producto de prueba basado en la plantilla gratuita <strong>Switch HTML5</strong> (catálogo de Davide Pacilio), adaptado y configurado sobre <strong>Windows + IIS / IIS Express + Microsoft SQL Server + ASP.NET</strong> para validar requisitos no funcionales de implantación.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#contacto">Probar formulario local</a>
+            <a class="btn btn-secondary" href="#arquitectura">Ver pila WIMA</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong>HTTP 200</strong>
+              <span>Respuesta IIS Local</span>
+            </div>
+            <div class="metric-item">
+              <strong>HTML5 + CSS3</strong>
+              <span>Modo Oscuro / Claro</span>
+            </div>
+            <div class="metric-item">
+              <strong>SQL 2022</strong>
+              <span>Persistencia T-SQL</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="visual-card">
+            <img src="img/hero-illustration.svg" alt="Ilustración de despliegue local sobre servidor WIMA con IIS y SQL Server" width="540" height="420">
+            <div class="status-pill">
+              <span class="dot"></span>
+              <span>Estado del servidor: <strong>Activo en localhost:8080</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARACTERÍSTICAS DE LA PLANTILLA -->
+    <section class="section" id="caracteristicas">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Producto de prueba · Plantilla Switch</span>
+          <h2>Características técnicas de la plantilla HTML5</h2>
+          <p>Diseñada bajo estándares HTML5 y CSS3 sin dependencias externas frágiles, optimizada para carga rápida en servidores web Microsoft IIS.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">01</div>
+            <h3>Conmutador Oscuro / Claro</h3>
+            <p>Implementación nativa de variables CSS y persistencia en <code>localStorage</code> para alternar la interfaz visual en tiempo real.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">02</div>
+            <h3>Diseño 100 % Responsivo</h3>
+            <p>Maquetación con CSS Grid y Flexbox adaptable a escritorios, tabletas y teléfonos móviles con menú colapsable accesible.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">03</div>
+            <h3>Configuración IIS Lista</h3>
+            <p>Incluye archivo <code>web.config</code> con documento predeterminado, tipos MIME modernos, cabeceras de seguridad y error 404 personalizado.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">04</div>
+            <h3>Cero Enlaces Rotos</h3>
+            <p>Todos los estilos, scripts e ilustraciones vectoriales SVG se sirven de forma local desde el propio servidor de aplicaciones.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARQUITECTURA WIMA -->
+    <section class="section section-alt" id="arquitectura">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Componente Formativo · Identificación de Requerimientos</span>
+          <h2>Componentes de la plataforma WIMA instalada</h2>
+          <p>Cada capa cumple un rol específico dentro de la arquitectura cliente/servidor definida para el ambiente del cliente.</p>
+        </div>
+
+        <div class="stack-grid">
+          <div class="stack-card">
+            <span class="stack-letter">W</span>
+            <h3>Windows</h3>
+            <p>Sistema operativo cliente/servidor anfitrión encargado de administrar hardware, red TCP/IP y servicios del sistema.</p>
+          </div>
+          <div class="stack-card">
+            <span class="stack-letter">I</span>
+            <h3>IIS / IIS Express</h3>
+            <p>Internet Information Services actúa como servidor web HTTP procesando peticiones estáticas y aplicaciones mediante <code>web.config</code>.</p>
+          </div>
+          <div class="stack-card">
+            <span class="stack-letter">M</span>
+            <h3>MS SQL Server</h3>
+            <p>Sistema gestor de base de datos relacional (SQL Server 2022) preparado mediante esquema T-SQL para almacenar solicitudes.</p>
+          </div>
+          <div class="stack-card">
+            <span class="stack-letter">A</span>
+            <h3>ASP.NET / .NET</h3>
+            <p>Entorno de ejecución e intérprete del lado del servidor para servicios dinámicos, API REST y diagnósticos del sistema.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANES / ESCALABILIDAD -->
+    <section class="section" id="planes">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Escenarios de implantación</span>
+          <h2>Modalidades de despliegue evaluadas</h2>
+          <p>Comparativa operativa entre el ambiente de pruebas local y la proyección hacia entornos productivos.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <h3>Entorno Local (Actual)</h3>
+            <p class="price">localhost<span>:8080</span></p>
+            <ul>
+              <li>IIS Express 10.0 sobre Windows</li>
+              <li>Plantilla HTML5 Switch estática</li>
+              <li>Verificación HTTP 200 OK y 404</li>
+              <li>Auditoría automática en Python</li>
+            </ul>
+            <a class="btn btn-secondary btn-full" href="#contacto">Validar entorno</a>
+          </article>
+
+          <article class="pricing-card pricing-featured">
+            <span class="popular-tag">Recomendado Producción</span>
+            <h3>Servidor WIMA Completo</h3>
+            <p class="price">HTTPS<span>:443</span></p>
+            <ul>
+              <li>IIS completo + Windows Server</li>
+              <li>Microsoft SQL Server 2022 activo</li>
+              <li>ASP.NET Core Hosting Bundle</li>
+              <li>Certificado TLS/SSL y respaldos</li>
+            </ul>
+            <a class="btn btn-primary btn-full" href="#contacto">Solicitar despliegue</a>
+          </article>
+
+          <article class="pricing-card">
+            <h3>Contenedores Docker</h3>
+            <p class="price">CI/CD<span> Cloud</span></p>
+            <ul>
+              <li>Imagen aislada sin SO huésped completo</li>
+              <li>Portabilidad entre desarrollo y nube</li>
+              <li>Integración continua con GitHub</li>
+              <li>Escalamiento horizontal automático</li>
+            </ul>
+            <a class="btn btn-secondary btn-full" href="#contacto">Consultar arquitectura</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO DE PRUEBA -->
+    <section class="section section-alt" id="contacto">
+      <div class="container contact-wrap">
+        <div class="contact-info">
+          <span class="section-eyebrow">Prueba interactiva en cliente</span>
+          <h2>Validación de formulario y almacenamiento</h2>
+          <p>
+            Este formulario verifica la ejecución de JavaScript del lado cliente y simula el envío de una solicitud de despliegue hacia la tabla <code>dbo.SolicitudesDespliegue</code> en Microsoft SQL Server.
+          </p>
+          <div class="faq-list">
+            <details open>
+              <summary>¿Por qué se eligió la plataforma WIMA?</summary>
+              <p>Porque el equipo cliente opera sobre Windows y cuenta con IIS / IIS Express, SQL Server 2022 y .NET SDK disponibles para pruebas locales integradas.</p>
+            </details>
+            <details>
+              <summary>¿Dónde se configura el servidor web IIS?</summary>
+              <p>En el archivo <code>web.config</code> ubicado en la raíz del sitio, donde se definen cabeceras HTTP, tipos MIME y páginas de error.</p>
+            </details>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <h3>Registrar prueba de despliegue</h3>
+          <div class="form-group">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej. Ronald Fabián Mendoza" required>
+          </div>
+          <div class="form-group">
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" name="correo" placeholder="aprendiz@sena.edu.co" required>
+          </div>
+          <div class="form-group">
+            <label for="plataforma">Plataforma verificada</label>
+            <select id="plataforma" name="plataforma">
+              <option value="WIMA">WIMA (Windows + IIS + SQL Server + ASP.NET)</option>
+              <option value="XAMPP">XAMPP (Multiplataforma + Apache + MariaDB + PHP)</option>
+              <option value="LAMP">LAMP (Linux + Apache + MySQL + PHP)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="observacion">Observación de la prueba</label>
+            <textarea id="observacion" name="observacion" rows="3" placeholder="Despliegue local verificado correctamente en IIS Express..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Enviar validación local</button>
+          <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>SwitchWIMA</strong> — Evidencia SENA GA10-220501097-AA3-EV01
+        <p class="footer-note">Aprendiz: Ronald Fabián Mendoza Rodríguez · Ficha ADSO 3235898 · Basada en plantilla Switch (Davide Pacilio / Cruip).</p>
+      </div>
+      <div class="footer-links">
+        <a href="#inicio">Arriba</a>
+        <a href="#caracteristicas">Características</a>
+        <a href="#arquitectura">WIMA</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

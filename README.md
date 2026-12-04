@@ -1,141 +1,98 @@
-# Servicio web de registro y autenticación
-**Evidencia:** GA7-220501096-AA5-EV01  
-**Aprendiz:** Ronald Fabian Mendoza Rodriguez  
-**Ficha:** ADSO 3235898  
-**Programa:** Tecnólogo en Análisis y Desarrollo de Software — SENA
+# Evidencia GA10-220501097-AA3-EV01 — Software instalado en la plataforma del cliente
 
-## 1. Descripción
-API REST desarrollada con Java 8 y Spring Boot 2.7.18. Permite registrar usuarios e iniciar sesión mediante solicitudes HTTP que reciben y devuelven JSON. Los comentarios del código explican la responsabilidad de las clases y operaciones principales.
+- **Programa:** Tecnólogo en Análisis y Desarrollo de Software (ADSO) — SENA
+- **Ficha:** 3235898
+- **Aprendiz:** Ronald Fabián Mendoza Rodríguez
+- **Proyecto Formativo:** Construcción de software integrador de tecnologías orientadas a servicios
+- **Competencia:** `220501097` — Implementar la solución de software de acuerdo con los requisitos de operación y modelos de referencia
+- **Actividad de Aprendizaje:** `GA10-220501097-AA3` — Elaborar el plan de instalación, de acuerdo con los requerimientos
+- **Evidencia:** `GA10-220501097-AA3-EV01` — Software instalado en la plataforma del cliente
+- **Plataforma seleccionada:** **WIMA** (Windows + IIS / IIS Express + Microsoft SQL Server + ASP.NET)
+- **Plantilla HTML5 de prueba:** **Switch** (basada en el catálogo *40 Free HTML landing page templates* de Davide Pacilio en DEV Community)
 
-## 2. Requisitos
-- JDK 8 o compatible.
-- Apache Maven 3.6 o superior.
-- Git.
-- Cliente HTTP como Postman, Insomnia o `curl`.
+---
 
-## 3. Ejecutar el proyecto
-Desde una terminal, ubíquese en la carpeta donde está `pom.xml` y ejecute:
+## Estructura del Repositorio
 
-```bash
-mvn clean test
-mvn spring-boot:run
-```
-
-La API quedará disponible en `http://localhost:8080`.
-
-La base de datos H2 se configura en modo archivo local en la carpeta `./data`. No se incluyen credenciales de acceso a servicios externos.
-
-## 4. Endpoints
-
-### Registrar usuario
-`POST /api/auth/registro`
-
-Cuerpo JSON:
-```json
-{
-  "usuario": "ronald",
-  "contrasena": "ClaveSegura123!"
-}
-```
-
-Resultado esperado: HTTP `201 Created`.
-```json
-{
-  "mensaje": "Registro satisfactorio."
-}
-```
-
-Si el usuario ya existe: HTTP `409 Conflict`.
-
-### Iniciar sesión
-`POST /api/auth/login`
-
-Cuerpo JSON:
-```json
-{
-  "usuario": "ronald",
-  "contrasena": "ClaveSegura123!"
-}
-```
-
-Credenciales correctas: HTTP `200 OK`.
-```json
-{
-  "mensaje": "Autenticación satisfactoria."
-}
-```
-
-Credenciales incorrectas: HTTP `401 Unauthorized`.
-```json
-{
-  "mensaje": "Error en la autenticación."
-}
-```
-
-Si faltan campos o no cumplen las validaciones, la API devuelve HTTP `400 Bad Request`.
-
-## 5. Prueba rápida con curl
-Con la aplicación ejecutándose, abra otra terminal:
-
-```bash
-curl -i -X POST http://localhost:8080/api/auth/registro \
-  -H "Content-Type: application/json" \
-  -d "{\"usuario\":\"ronald\",\"contrasena\":\"ClaveSegura123!\"}"
-```
-
-```bash
-curl -i -X POST http://localhost:8080/api/auth/login \
-  -H "Content-Type: application/json" \
-  -d "{\"usuario\":\"ronald\",\"contrasena\":\"ClaveSegura123!\"}"
-```
-
-Para comprobar el rechazo, repita el login con una contraseña incorrecta.
-
-## 6. Seguridad y alcance
-- Las contraseñas se guardan mediante hash BCrypt.
-- La API no devuelve el hash ni la contraseña.
-- Las credenciales deben transmitirse mediante HTTPS al desplegar en un servidor.
-- Este ejemplo no incorpora tokens JWT, recuperación de contraseña, bloqueo por intentos ni administración de roles; no debe considerarse un sistema de identidad listo para producción.
-- La base H2 local es para fines de demostración académica.
-
-## 7. Control de versiones con Git
-Desde la carpeta raíz del proyecto:
-
-```bash
-git init
-git add .
-git commit -m "Inicializa API REST de registro y autenticacion"
-git branch -M main
-```
-
-Cree un repositorio vacío en GitHub con el nombre `GA7-220501096-AA5-EV01-Servicio-Autenticacion` y luego ejecute los comandos que GitHub indique, por ejemplo:
-
-```bash
-git remote add origin https://github.com/USUARIO/GA7-220501096-AA5-EV01-Servicio-Autenticacion.git
-git push -u origin main
-```
-
-Reemplace `USUARIO` por su nombre de usuario real de GitHub. No se afirma que el proyecto ya esté publicado: debe crear el repositorio y ejecutar el `push` para que el enlace sea válido.
-
-## 8. Estructura
 ```text
-servicio-autenticacion/
-├── pom.xml
+GA10-220501097-AA3-EV01/
 ├── README.md
 ├── .gitignore
-├── Repositorio_GitHub.txt
-└── src/
-    ├── main/
-    │   ├── java/co/sena/adso/autenticacion/
-    │   │   ├── ServicioAutenticacionApplication.java
-    │   │   ├── config/SecurityConfig.java
-    │   │   ├── controller/AuthController.java
-    │   │   ├── dto/AuthRequest.java
-    │   │   ├── dto/ApiResponse.java
-    │   │   ├── model/Usuario.java
-    │   │   ├── repository/UsuarioRepository.java
-    │   │   └── service/AuthService.java
-    │   └── resources/application.properties
-    └── test/java/co/sena/adso/autenticacion/
-        └── ServicioAutenticacionApplicationTests.java
+├── 00_Prompt_Maestro_Corregido.md
+├── documento/
+│   ├── GA10-220501097-AA3-EV01_Software_Instalado_Plataforma_Cliente.docx
+│   └── GA10-220501097-AA3-EV01_Software_Instalado_Plataforma_Cliente.pdf
+├── app_wima_landing/
+│   ├── index.html
+│   ├── 404.html
+│   ├── web.config
+│   ├── css/styles.css
+│   ├── js/main.js
+│   ├── img/hero-illustration.svg
+│   ├── sql/schema_wima_sqlserver.sql
+│   └── aspnet_diagnostico/
+│       ├── WimaDiagnostico.csproj
+│       └── Program.cs
+├── scripts_despliegue/
+│   ├── desplegar_wima_local.ps1
+│   ├── verificar_entorno_wima.py
+│   └── tests/
+│       └── test_despliegue_wima.py
+├── capturas/
+│   ├── 01_arquitectura_plataforma_wima.png
+│   ├── 02_flujo_instalacion_despliegue.png
+│   ├── 03_comparativa_plataformas_sena.png
+│   ├── 04_auditoria_entorno_wima_local.png
+│   ├── 05_plantilla_landing_modo_oscuro.png
+│   ├── 06_plantilla_landing_modo_claro.png
+│   ├── 07_plantilla_landing_movil.png
+│   └── 08_verificacion_http_iis_express.png
+└── reportes/
+    ├── auditoria_wima_local.json
+    └── auditoria_wima_local.md
+```
+
+---
+
+## Cómo Ejecutar y Verificar los Aplicativos
+
+### 1. Auditar el entorno WIMA del equipo cliente (Python 3)
+```powershell
+python scripts_despliegue/verificar_entorno_wima.py
+```
+Genera el diagnóstico real del sistema operativo, IIS / IIS Express, Microsoft SQL Server, .NET SDK, integridad de la plantilla y puertos en `reportes/auditoria_wima_local.json` y `reportes/auditoria_wima_local.md`.
+
+### 2. Ejecutar pruebas automatizadas de integridad
+```powershell
+python scripts_despliegue/tests/test_despliegue_wima.py
+```
+
+### 3. Desplegar localmente la plantilla HTML5 en IIS Express (WIMA)
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts_despliegue/desplegar_wima_local.ps1 -Puerto 8080
+```
+Luego abra en su navegador: `http://localhost:8080`
+
+### 4. Desplegar el módulo diagnóstico ASP.NET (opcional para validar el pilar dinámico WIMA)
+```powershell
+cd app_wima_landing/aspnet_diagnostico
+dotnet run
+```
+Expone el panel de diagnóstico y los endpoints `/api/salud` y `/api/servidor` junto con la plantilla estática.
+
+### 5. Desplegar en IIS completo (Opcional con permisos de Administrador)
+Copie el contenido de `app_wima_landing/` en `C:\inetpub\wwwroot\landing-switch\` y cree un Sitio o Aplicación en el **Administrador de IIS (`inetmgr`)** apuntando a dicha ruta.
+
+---
+
+## Subida a GitHub
+Para publicar esta evidencia en su cuenta de GitHub:
+```bash
+cd GA10-220501097-AA3-EV01
+git init
+git add .
+git commit -m "Evidencia GA10-220501097-AA3-EV01: Despliegue local en plataforma WIMA y plantilla HTML5"
+git branch -M main
+git remote add origin https://github.com/rmendozar1978/GA10-220501097-AA3-EV01-Plataforma-WIMA.git
+git push -u origin main
 ```

@@ -1,27 +1,27 @@
-# Archivos compilados y generados
-target/
-build/
-dist/
-*.class
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
 
-# Archivos locales y de IDE
-.idea/
-.vscode/
-*.iml
-.settings/
-.project
-.classpath
+# .NET / ASP.NET
+bin/
+obj/
+*.user
+*.suo
 
-# Base de datos local H2
-data/
-*.mv.db
-*.trace.db
-*.lock.db
+# IIS Express / Logs temporales
+logs/
+*.log
+TraceLogFiles/
 
-# No almacenar secretos ni archivos locales de configuración
-.env
-application-local.properties
+# Word / Office temporales
+~$*.docx
+~$*.xlsx
+*.tmp
 
-# Archivos temporales de Windows
+# SO
 Thumbs.db
-desktop.ini
+Desktop.ini
+.DS_Store

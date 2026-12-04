@@ -1,0 +1,56 @@
+{
+  "evidencia": "GA10-220501097-AA3-EV01",
+  "fecha_auditoria_utc": "2026-12-04T01:22:45Z",
+  "equipo": {
+    "hostname": "VALSISRGCGSP524",
+    "arquitectura": "AMD64",
+    "nucleos_logicos": 12,
+    "disco_libre_gb": 57.33,
+    "navegador_edge": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+  },
+  "pilares_wima": {
+    "W_Windows": {
+      "disponible": true,
+      "detalle": "Windows 11 (Build 10.0.26200)"
+    },
+    "I_IIS": {
+      "disponible": true,
+      "iis_express_ruta": "C:\\Program Files\\IIS Express\\iisexpress.exe",
+      "inetpub_wwwroot_existe": false
+    },
+    "M_MS_SQL_Server": {
+      "disponible": true,
+      "carpeta_sql2022": true,
+      "sqlcmd_ruta": "C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\sqlcmd.EXE"
+    },
+    "A_ASP_NET": {
+      "disponible": true,
+      "dotnet_sdk": "11.0.100",
+      "dotnet_ruta": "C:\\Program Files\\dotnet\\dotnet.EXE"
+    }
+  },
+  "red_local": {
+    "puerto_8080_disponible": true,
+    "puerto_80_disponible": true
+  },
+  "integridad_plantilla": {
+    "archivos_requeridos": {
+      "index.html": true,
+      "404.html": true,
+      "web.config": true,
+      "css/styles.css": true,
+      "js/main.js": true,
+      "img/hero-illustration.svg": true,
+      "sql/schema_wima_sqlserver.sql": true,
+      "aspnet_diagnostico/WimaDiagnostico.csproj": true,
+      "aspnet_diagnostico/Program.cs": true
+    },
+    "web_config": {
+      "existe": true,
+      "xml_valido": true,
+      "default_document": true,
+      "http_errors_personalizado": true
+    }
+  },
+  "dictamen": "APTO PARA DESPLIEGUE WIMA"
+}
